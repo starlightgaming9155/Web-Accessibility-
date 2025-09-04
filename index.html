@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🌌 Accessibility for All 🌌</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: black;
+      color: #fff;
+      scroll-behavior: smooth;
+    }
+
+    /* Starry background */
+    #backgroundCanvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: -1;
+    }
+
+    /* Navbar */
+    nav {
+      position: sticky;
+      top: 0;
+      width: 100%;
+      background: rgba(10, 10, 40, 0.85);
+      padding: 15px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 1000;
+      box-shadow: 0 0 15px cyan;
+    }
+    nav ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      gap: 20px;
+    }
+    nav ul li a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: bold;
+      padding: 8px 12px;
+      border-radius: 6px;
+      transition: 0.3s;
+    }
+    nav ul li a:hover,
+    nav ul li a.active {
+      background: cyan;
+      color: black;
+      box-shadow: 0 0 10px cyan;
+    }
+
+    /* Language switcher */
+    .lang-switch {
+      background: linear-gradient(135deg, #00e5ff, #ff6ec7);
+      border: none;
+      padding: 8px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    section {
+      max-width: 900px;
+      margin: 80px auto;
+      padding: 20px;
+      background: rgba(0, 0, 40, 0.7);
+      border-radius: 15px;
+      box-shadow: 0 0 20px rgba(0, 229, 255, 0.3);
+    }
+
+    h1, h2 {
+      text-align: center;
+      text-shadow: 0 0 15px cyan;
+    }
+    h1 { font-size: 2.5em; color: #00e5ff; }
+    h2 { font-size: 1.8em; color: #ffdf6c; }
+
+    ul { font-size: 1.2em; line-height: 1.6; }
+    .highlight { color: cyan; font-weight: bold; text-shadow: 0 0 10px cyan; }
+
+    footer {
+      text-align: center;
+      margin: 50px 0 20px 0;
+      font-size: 1.3em;
+      color: #ff6ec7;
+      text-shadow: 0 0 10px #ff6ec7;
+    }
+
+    .love {
+      text-align: center;
+      font-size: 1.2em;
+      margin-bottom: 40px;
+      color: #00e5ff;
+      text-shadow: 0 0 12px #00e5ff;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="backgroundCanvas"></canvas>
+
+  <!-- Navbar -->
+  <nav>
+    <ul>
+      <li><a href="#intro" class="nav-link active">Intro</a></li>
+      <li><a href="#types" class="nav-link">Types</a></li>
+      <li><a href="#visual" class="nav-link">Visual</a></li>
+      <li><a href="#hearing" class="nav-link">Hearing</a></li>
+      <li><a href="#motor" class="nav-link">Motor</a></li>
+      <li><a href="#cognitive" class="nav-link">Cognitive</a></li>
+      <li><a href="#summary" class="nav-link">Summary</a></li>
+    </ul>
+    <button class="lang-switch" onclick="toggleLang()">🌐 EN / HI</button>
+  </nav>
+
+  <!-- Sections -->
+  <section id="title">
+    <h1 data-en="Accessibility for All" data-hi="सभी के लिए सुलभता">Accessibility for All</h1>
+  </section>
+
+  <section id="intro">
+    <h2 data-en="Introduction" data-hi="परिचय">Introduction</h2>
+    <p data-en="Accessibility ensures that everyone, including people with disabilities, can use the web without barriers." 
+       data-hi="सुलभता यह सुनिश्चित करती है कि हर कोई, विकलांग लोगों सहित, बिना किसी बाधा के वेब का उपयोग कर सके।">
+       Accessibility ensures that everyone, including people with disabilities, can use the web without barriers.
+    </p>
+  </section>
+
+  <section id="types">
+    <h2 data-en="Types of Accessibility" data-hi="सुलभता के प्रकार">Types of Accessibility</h2>
+    <ul>
+      <li data-en="Visual Accessibility" data-hi="दृष्टि सुलभता">Visual Accessibility</li>
+      <li data-en="Hearing Accessibility" data-hi="श्रवण सुलभता">Hearing Accessibility</li>
+      <li data-en="Motor Accessibility" data-hi="मोटर सुलभता">Motor Accessibility</li>
+      <li data-en="Cognitive Accessibility" data-hi="संज्ञानात्मक सुलभता">Cognitive Accessibility</li>
+    </ul>
+  </section>
+
+  <section id="visual">
+    <h2 data-en="Visual Accessibility" data-hi="दृष्टि सुलभता">Visual Accessibility</h2>
+    <p data-en="Helps people with blindness or low vision through screen readers, high contrast, and alt text." 
+       data-hi="नेत्रहीनता या कमजोर दृष्टि वाले लोगों को स्क्रीन रीडर, उच्च कंट्रास्ट और ऑल्ट टेक्स्ट के माध्यम से मदद करता है।">
+       Helps people with blindness or low vision through screen readers, high contrast, and alt text.
+    </p>
+  </section>
+
+  <section id="hearing">
+    <h2 data-en="Hearing Accessibility" data-hi="श्रवण सुलभता">Hearing Accessibility</h2>
+    <p data-en="Captions, transcripts, and sign language videos help people with hearing disabilities." 
+       data-hi="कैप्शन, ट्रांसक्रिप्ट और सांकेतिक भाषा वीडियो श्रवण विकलांगों की मदद करते हैं।">
+       Captions, transcripts, and sign language videos help people with hearing disabilities.
+    </p>
+  </section>
+
+  <section id="motor">
+    <h2 data-en="Motor Accessibility" data-hi="मोटर सुलभता">Motor Accessibility</h2>
+    <p data-en="Keyboard navigation and voice controls support people with limited motor skills." 
+       data-hi="कीबोर्ड नेविगेशन और वॉइस कंट्रोल सीमित मोटर कौशल वाले लोगों का समर्थन करते हैं।">
+       Keyboard navigation and voice controls support people with limited motor skills.
+    </p>
+  </section>
+
+  <section id="cognitive">
+    <h2 data-en="Cognitive Accessibility" data-hi="संज्ञानात्मक सुलभता">Cognitive Accessibility</h2>
+    <p data-en="Clear layouts, simple language, and helpful guidance assist users with cognitive challenges." 
+       data-hi="स्पष्ट लेआउट, सरल भाषा और सहायक मार्गदर्शन संज्ञानात्मक चुनौतियों वाले उपयोगकर्ताओं की सहायता करते हैं।">
+       Clear layouts, simple language, and helpful guidance assist users with cognitive challenges.
+    </p>
+  </section>
+
+  <section id="summary">
+    <h2 data-en="Summary" data-hi="सारांश">Summary</h2>
+    <p data-en="Accessibility makes the web fair, inclusive, and empowering for everyone." 
+       data-hi="सुलभता वेब को सभी के लिए न्यायसंगत, समावेशी और सशक्त बनाती है।">
+       Accessibility makes the web fair, inclusive, and empowering for everyone.
+    </p>
+  </section>
+
+  <footer>
+    <p data-en="🌟 Remember: You are stronger than barriers. Your uniqueness is your power. 🌟" 
+       data-hi="🌟 याद रखें: आप बाधाओं से अधिक मजबूत हैं। आपकी विशिष्टता आपकी शक्ति है। 🌟">
+       🌟 Remember: You are stronger than barriers. Your uniqueness is your power. 🌟
+    </p>
+  </footer>
+
+  <div class="love">❤️ Made with Love for needful ones ❤️</div>
+
+  <script>
+    // Background stars
+    const bgCanvas = document.getElementById("backgroundCanvas");
+    const bgCtx = bgCanvas.getContext("2d");
+    bgCanvas.width = window.innerWidth;
+    bgCanvas.height = window.innerHeight;
+
+    let bgStars = [];
+    for (let i = 0; i < 120; i++) {
+      bgStars.push({
+        x: Math.random() * bgCanvas.width,
+        y: Math.random() * bgCanvas.height,
+        radius: Math.random() * 1.5,
+        speed: Math.random() * 0.2 + 0.05
+      });
+    }
+
+    function drawBackgroundStars() {
+      bgCtx.clearRect(0, 0, bgCanvas.width, bgCanvas.height);
+      for (let star of bgStars) {
+        bgCtx.beginPath();
+        bgCtx.arc(star.x, star.y, star.radius, 0, Math.PI * 2);
+        bgCtx.fillStyle = "rgba(255,255,255,0.7)";
+        bgCtx.fill();
+      }
+    }
+
+    function updateBackgroundStars() {
+      for (let star of bgStars) {
+        star.y += star.speed;
+        if (star.y > bgCanvas.height) {
+          star.y = 0;
+          star.x = Math.random() * bgCanvas.width;
+        }
+      }
+    }
+
+    function animateBackground() {
+      drawBackgroundStars();
+      updateBackgroundStars();
+      requestAnimationFrame(animateBackground);
+    }
+    animateBackground();
+
+    // Language toggle
+    let currentLang = "en";
+    function toggleLang() {
+      currentLang = currentLang === "en" ? "hi" : "en";
+      document.querySelectorAll("[data-en]").forEach(el => {
+        el.textContent = el.getAttribute("data-" + currentLang);
+      });
+    }
+
+    // Highlight active section in navbar
+    const sections = document.querySelectorAll("section");
+    const navLinks = document.querySelectorAll(".nav-link");
+
+    window.addEventListener("scroll", () => {
+      let current = "";
+      sections.forEach(section => {
+        const sectionTop = section.offsetTop - 100;
+        if (scrollY >= sectionTop) {
+          current = section.getAttribute("id");
+        }
+      });
+
+      navLinks.forEach(link => {
+        link.classList.remove("active");
+        if (link.getAttribute("href").includes(current)) {
+          link.classList.add("active");
+        }
+      });
+    });
+  </script>
+</body>
+</html>
